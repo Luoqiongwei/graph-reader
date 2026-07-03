@@ -52,7 +52,7 @@ graph-reader/
 ### 1. 环境准备
 
 - **Node.js** >= 18
-- **Kimi API Key**（从 [Moonshot AI 开放平台](https://platform.moonshot.cn/) 免费获取）
+- **Kimi API Key**（从 [Moonshot AI 开放平台](https://platform.moonshot.cn/) 获取）
 
 ### 2. 配置后端
 
@@ -124,13 +124,12 @@ npm run dev
 
 1. 在 [Render](https://render.com/) 注册并新建 Web Service
 2. 连接 GitHub 仓库，选择本仓库
-3. Render 会自动读取根目录 `render.yaml` 进行配置
+3. 按照render.yaml配置build与start
 4. 在 Render 后台添加环境变量：
    - `KIMI_API_KEY`：你的 Kimi API Key
-   - `KIMI_API_URL`：`https://api.moonshot.cn/v1/chat/completions`（可选，默认值已正确）
-5. 部署完成后，记下后端地址，例如 `https://graph-reader-backend-xxxx.onrender.com`
+5. 部署完成后，记下后端地址，例如 `https://graph-reader-xxxx.onrender.com/`
 
-> 注意：Render 免费实例会在一段时间不活动后休眠，首次访问可能需要等待 30 秒左右唤醒；SQLite 文件在每次部署/休眠后可能会重置，适合课程演示使用。
+> 注意：Render 免费实例会在一段时间不活动后休眠，首次访问可能需要等待 50 秒左右唤醒；SQLite 文件在每次部署/休眠后可能会重置，适合课程演示使用。
 
 ### 2. 部署前端到 GitHub Pages
 
@@ -139,7 +138,7 @@ npm run dev
    - Source 选择 **GitHub Actions**
 3. 进入 **Settings -> Secrets and variables -> Actions -> Variables**，点击 **New repository variable**：
    - Name：`VITE_API_BASE_URL`
-   - Value：`https://graph-reader-backend-xxxx.onrender.com/api`（换成你的 Render 后端地址，末尾加 `/api`）
+   - Value：`https://graph-reader-xxxx.onrender.com/api`（换成你的 Render 后端地址，末尾加 `/api`）
 4. 工作流 `.github/workflows/deploy-frontend.yml` 会在每次 push 到 `main`/`master` 时自动构建并部署
 5. 部署完成后，访问 `https://你的用户名.github.io/仓库名/`
 
@@ -178,29 +177,3 @@ npm run dev
 - `graph_cache`：单文档图结构的 JSON 缓存，避免重复计算
 
 ---
-
-## 与课程内容的对应
-
-| 课程主题 | 本项目体现 |
-|----------|----------|
-| **类型** | 使用 JSDoc 与运行时对象约束定义 `Document`、`Entity`、`Relation` 数据模型；JSON 解析与校验 |
-| **函数** | 高阶函数与纯函数链式组合：`extractText → splitChunks → extractKnowledge → buildGraph`；文本处理的 `map/filter/reduce` |
-| **对象** | 面向对象设计 `Document` / `Entity` / `Relation`；Cytoscape 元素对象的数据驱动渲染 |
-| **模块化** | 后端按 `routes/services` 分层；前端按 `components/api` 拆分；ES6 `import/export` 与 CommonJS 混用 |
-| **异步编程** | 大量使用 `Promise` / `async-await`：PDF 解析、IndexedDB（前端预留）、LLM API 调用、流式响应（chunked transfer）；`fetch` ReadableStream 逐行解析 |
-
----
-
-## 扩展建议
-
-1. **PWA 离线支持**：添加 Service Worker，缓存已分析文档，无网络时仍可浏览图谱。
-2. **多文档对比**：在中栏支持左右并排显示两篇文档的图谱，高亮差异节点。
-3. **课堂互动模式**：教师端投屏全局图，学生手机扫码上传预习材料，大屏实时融合更新。
-4. **本地 LLM 接入**：支持 Ollama / LM Studio 本地模型，实现完全离线运行。
-5. **图数据库迁移**：将 SQLite 替换为 Neo4j，支持更复杂的图查询（如最短路径、社区发现）。
-
----
-
-## 许可证
-
-MIT
