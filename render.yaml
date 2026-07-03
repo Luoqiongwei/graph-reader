@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: graph-reader-backend
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 10000
+      - key: KIMI_API_KEY
+        sync: false
+      - key: KIMI_API_URL
+        value: https://api.moonshot.cn/v1/chat/completions
